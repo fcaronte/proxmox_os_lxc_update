@@ -2,7 +2,7 @@
 
 # ======================================================================
 # SCRIPT: update-os-lxc.sh
-# VERSIONE: 3.1.1 (APT staccato dalla sessione, LXC critici per ultimi,
+# VERSIONE: 3.1.2 (APT staccato dalla sessione, LXC critici per ultimi,
 #                  riavvio dei critici differito a fine processo,
 #                  notifiche HA, modalità auto, controllo spazio,
 #                  riavvio solo se serve, major upgrade anche su .sources,
@@ -10,8 +10,9 @@
 # ======================================================================
 
 LOG_FILE="/root/script.tmp"
-SCRIPT_FISICO="/tmp/script.sh"
-[ -f "$SCRIPT_FISICO" ] || SCRIPT_FISICO="$(readlink -f "$0")"
+# Percorso reale di questo script (serve per rilanciarsi in background).
+# Non usa più /tmp/script.sh: potrebbe contenere lo script scaricato da un altro lanciatore.
+SCRIPT_FISICO="$(readlink -f "$0" 2>/dev/null)"
 
 # --- CONFIGURAZIONE LXC CRITICI ---
 # Un LXC è critico se: il suo ID è in CRITICAL_LXC_IDS, oppure il suo hostname
@@ -55,7 +56,7 @@ CYAN='\033[0;36m'
 NC='\033[0m'
 
 # --- DEFAULT ---
-SCRIPT_VERSION="3.1.1"
+SCRIPT_VERSION="3.1.2"
 SNAP_PREFIX="DEB_UPGRADE_SNAP"
 HOST_NAME=$(hostname -s)
 HOST_IP=$(hostname -I | awk '{print $1}')
@@ -657,6 +658,10 @@ if [ "$#" -eq 0 ]; then
 
     # BACKGROUND: una SOLA esecuzione con tutti gli ID, così l'ordine (critici per ultimi) è sempre rispettato
     if [ "$IS_PERSISTENT" = true ]; then
+        if [ ! -f "$SCRIPT_FISICO" ]; then
+            echo -e "${RED}Errore: BACKGROUND richiede lo script salvato come file (non lanciato con bash -c).${NC}"
+            exit 1
+        fi
         > "$LOG_FILE"
         echo -e "🚀 Aggiornamento OS LXC avviato in background alle $(date)\n" >> "$LOG_FILE"
 
