@@ -1,4 +1,4 @@
-# 🇮🇹 README.md (Italiano) - Versione 3.1.1
+# 🇮🇹 README.md (Italiano) - Versione 3.1.2
 
 # 🚀 Proxmox LXC OS Update Script (Debian & Major Upgrade)
 
@@ -13,6 +13,7 @@ Questo script Bash avanzato semplifica la manutenzione dei container LXC su Prox
 * **Repository di terze parti segnalati:** i repository in `sources.list.d` (es. Docker) non vengono modificati, ma se sono ancora sul vecchio codename il report lo segnala con ⚠️.
 * **Pulizia completa:** dopo ogni aggiornamento riuscito viene eseguito `apt-get clean` (svuota la cache dei pacchetti). Con `--clean` o `--auto` vengono rimossi **tutti** gli snapshot `DEB_UPGRADE_SNAP_...` della LXC, anche quelli rimasti da esecuzioni precedenti.
 * **Nome della LXC nei messaggi:** ogni voce indica ID e hostname, es. `LXC 101 (dns)`.
+* **Correzione lanciatori (3.1.2):** la modalità `BACKGROUND` non usa più `/tmp/script.sh` per rilanciarsi, così non può eseguire per errore lo script scaricato da un altro lanciatore.
 
 ## ✨ Funzionalità dalla 3.0.x
 * **APT staccato dalla sessione:** l'aggiornamento gira sull'host con `setsid nohup`. Se SSH o la VPN cadono, APT **non viene interrotto a metà** (evita pacchetti `dpkg` rotti). L'output resta visibile in diretta e salvato in `/root/os_update_<ID>.log`.
@@ -189,7 +190,7 @@ Gli snapshot di Proxmox non includono i mount point di tipo bind (es. cartelle i
 
 ---
 
-# 🇬🇧 README.md (English) - Version 3.1.1
+# 🇬🇧 README.md (English) - Version 3.1.2
 
 # 🚀 Proxmox LXC OS Update Script (Debian & Major Upgrade)
 
@@ -204,6 +205,7 @@ An advanced Bash script that streamlines LXC container maintenance on Proxmox VE
 * **Third-party repositories flagged:** repositories in `sources.list.d` (e.g., Docker) are not changed, but if they still point to the old codename the report flags them with ⚠️.
 * **Full cleanup:** after each successful update `apt-get clean` empties the package cache. With `--clean` or `--auto`, **all** `DEB_UPGRADE_SNAP_...` snapshots of the LXC are removed, including leftovers from previous runs.
 * **LXC name in messages:** every entry shows ID and hostname, e.g., `LXC 101 (dns)`.
+* **Launcher fix (3.1.2):** `BACKGROUND` mode no longer uses `/tmp/script.sh` to relaunch itself, so it can't accidentally run a script downloaded by another launcher.
 
 ## ✨ Features from 3.0.x
 * **APT detached from your session:** the update runs on the host with `setsid nohup`. If SSH or the VPN drops, APT is **not interrupted midway** (no half-configured `dpkg`). Output is shown live and saved to `/root/os_update_<ID>.log`.
